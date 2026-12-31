@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://unmasking-fake-careers-ai.onrender.com";
 
 export const TOKEN_STORAGE_KEY = "ufc_access_token";
 export const USER_STORAGE_KEY = "ufc_user";
