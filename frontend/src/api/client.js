@@ -7,7 +7,7 @@ export const USER_STORAGE_KEY = "ufc_user";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 60000,
+  timeout: 90000,
 });
 
 api.interceptors.request.use((config) => {
@@ -36,7 +36,7 @@ export function getApiErrorMessage(err, fallback = "Something went wrong. Please
     return detail.map((d) => d.msg || String(d)).join("; ");
   }
   if (err?.code === "ERR_NETWORK") {
-    return "Cannot reach the FastAPI backend at http://127.0.0.1:8000. Make sure the server is running.";
+    return `Cannot reach the FastAPI backend at ${API_BASE_URL}. Please wait a moment for the server to wake up and try again.`;
   }
   return err?.message || fallback;
 }
