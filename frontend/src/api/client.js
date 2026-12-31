@@ -7,7 +7,7 @@ export const USER_STORAGE_KEY = "ufc_user";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 20000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use((config) => {

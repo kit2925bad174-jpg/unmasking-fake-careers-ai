@@ -9,6 +9,7 @@
     "notifications"
   ],
   "host_permissions": [
+    "https://unmasking-fake-careers-ai.onrender.com/*",
     "http://127.0.0.1:8000/*",
     "https://*.linkedin.com/*",
     "https://*.indeed.com/*",

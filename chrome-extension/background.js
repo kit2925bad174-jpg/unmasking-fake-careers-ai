@@ -1,11 +1,11 @@
 /**
- * Manifest V3 Service Worker for Unmasking Fake Careers AI.
- * Handles API communication with FastAPI backend, caching in chrome.storage.local,
- * and Chrome notifications for High / Very High risk job postings.
+- Manifest V3 Service Worker for Unmasking Fake Careers AI.
+- Handles API communication with FastAPI backend, caching in chrome.storage.local,
+- and Chrome notifications for High / Very High risk job postings.
  */
 
-const API_BASE = "http://127.0.0.1:8000";
-const DEFAULT_DASHBOARD_URL = "http://localhost:5173";
+const API_BASE = "https://unmasking-fake-careers-ai.onrender.com";
+const DEFAULT_DASHBOARD_URL = "https://unmasking-fake-careers-ai.vercel.app"; // <-- Itha unga exact Vercel URL-ku maathikkonga
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 const MAX_CACHE_ENTRIES = 50;
 
@@ -139,8 +139,8 @@ async function handleAnalyzeJob(message, sender) {
       offline: true,
       job: payload,
       error:
-        "Could not reach Unmasking Fake Careers AI API at http://127.0.0.1:8000. " +
-        "Start the FastAPI backend and try again.",
+        "Could not reach Unmasking Fake Careers AI API at https://unmasking-fake-careers-ai.onrender.com. " +
+        "The server might be waking up—please wait 30–50 seconds and try again.",
     };
   }
 }
@@ -186,7 +186,7 @@ async function handleReportJob(message) {
     return {
       ok: false,
       offline: true,
-      error: "Could not reach backend API at http://127.0.0.1:8000 to submit the report.",
+      error: "Could not reach backend API at https://unmasking-fake-careers-ai.onrender.com to submit the report.",
     };
   }
 }
