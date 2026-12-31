@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unmasking Fake Careers AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5.5v6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9v-6L12 2z" />
+            <circle cx="12" cy="11" r="2.3" />
+          </svg>
+        </div>
+        <div>
+          <h1>Unmasking Fake Careers</h1>
+          <p class="subtitle">AI Job Scam Shield</p>
+        </div>
+      </div>
+      <div id="api-status" class="api-pill offline" title="Backend API status">
+        <span class="dot"></span>
+        <span id="api-status-text">Checking</span>
+      </div>
+    </header>
+
+    <!-- Job Summary Card -->
+    <section class="card job-card">
+      <div class="job-meta">
+        <span id="site-tag" class="site-tag">Detecting...</span>
+        <span id="cache-tag" class="cache-tag hidden">Cached</span>
+      </div>
+      <h2 id="job-title" class="job-title">No job scanned yet</h2>
+      <p id="job-company" class="job-company">Open a supported job posting and click Analyze.</p>
+    </section>
+
+    <!-- Risk Score Card -->
+    <section id="score-section" class="card score-card hidden">
+      <div class="score-ring-wrap">
+        <div id="score-ring" class="score-ring">
+          <span id="risk-score" class="score-number">--</span>
+          <span class="score-max">/100</span>
+        </div>
+      </div>
+      <div class="score-info">
+        <span id="risk-badge" class="risk-badge badge-low">Low</span>
+        <p id="score-summary" class="score-summary">Evaluation complete.</p>
+      </div>
+    </section>
+
+    <!-- Unsupported / Error Notice -->
+    <section id="notice-box" class="notice hidden">
+      <p id="notice-text"></p>
+    </section>
+
+    <!-- Reasons List -->
+    <section id="reasons-section" class="card reasons-card hidden">
+      <h3>Key Risk Signals</h3>
+      <ul id="reasons-list" class="reasons-list"></ul>
+    </section>
+
+    <!-- Report Category Panel (inline when Report This Job clicked) -->
+    <section id="report-panel" class="card report-panel hidden">
+      <label for="report-category">Select scam category</label>
+      <select id="report-category">
+        <option value="advance_fee">Advance / Registration Fee</option>
+        <option value="phishing">Phishing / Fake Link</option>
+        <option value="fake_check">Fake Check / Equipment Scam</option>
+        <option value="impersonation">Company Impersonation</option>
+        <option value="identity_theft">OTP / Bank / ID Theft</option>
+        <option value="other">Other Suspicious Activity</option>
+      </select>
+      <div class="report-actions">
+        <button id="confirm-report-btn" class="btn btn-danger btn-sm" type="button">Submit Report</button>
+        <button id="cancel-report-btn" class="btn btn-ghost btn-sm" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="actions">
+      <button id="analyze-btn" class="btn btn-primary" type="button">Analyze Current Job</button>
+      <div class="actions-row">
+        <button id="report-btn" class="btn btn-danger-outline" type="button" disabled>Report This Job</button>
+        <button id="dashboard-btn" class="btn btn-secondary" type="button">Open Student Dashboard</button>
+      </div>
+    </section>
+
+    <!-- Footer Disclaimer -->
+    <footer class="footer">
+      <p>Advisory only — verify offers via the employer’s official careers portal.</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

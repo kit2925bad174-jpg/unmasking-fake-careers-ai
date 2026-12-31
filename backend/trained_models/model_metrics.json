@@ -1,0 +1,160 @@
+{
+  "trained_at_utc": "2026-12-31T10:13:21.177167+00:00",
+  "primary_model": "lightgbm",
+  "dataset": {
+    "source_csv": "C:\\Users\\T.VENSIYA\\OneDrive\\Desktop\\unmasking-fake-careers-ai\\dataset\\raw\\fake_job_postings.csv",
+    "total_usable_rows": 17472,
+    "train_rows": 13977,
+    "test_rows": 3495,
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_class_distribution": {
+      "legitimate": 13293,
+      "fraudulent": 684
+    },
+    "test_class_distribution": {
+      "legitimate": 3324,
+      "fraudulent": 171
+    },
+    "scale_pos_weight": 19.4342,
+    "vocabulary_size": 30000
+  },
+  "tfidf_config": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 30000,
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "lowercase": false
+  },
+  "preserved_fraud_phrases": [
+    "registration fee",
+    "processing fee",
+    "application fee",
+    "training fee",
+    "security deposit",
+    "refundable deposit",
+    "guaranteed job",
+    "guaranteed placement",
+    "guaranteed income",
+    "immediate joining",
+    "urgent hiring",
+    "immediate start",
+    "bank details",
+    "bank account",
+    "account number",
+    "routing number",
+    "credit card",
+    "wire transfer",
+    "western union",
+    "moneygram",
+    "gift card",
+    "cryptocurrency",
+    "bitcoin",
+    "work from home",
+    "easy money",
+    "no experience required",
+    "no interview",
+    "whatsapp",
+    "telegram",
+    "personal email",
+    "cashier check",
+    "fake check",
+    "upfront payment",
+    "pay to apply"
+  ],
+  "models": {
+    "lightgbm": {
+      "model_name": "lightgbm",
+      "accuracy": 0.9894134477825465,
+      "precision": 0.935064935064935,
+      "recall": 0.8421052631578947,
+      "f1_score": 0.8861538461538462,
+      "roc_auc": 0.9906105516498829,
+      "fpr": 0.0030084235860409147,
+      "fnr": 0.15789473684210525,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            3314,
+            10
+          ],
+          [
+            27,
+            144
+          ]
+        ],
+        "tn": 3314,
+        "fp": 10,
+        "fn": 27,
+        "tp": 144
+      },
+      "train_time_seconds": 122.4132,
+      "predict_time_seconds": 0.0389
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "accuracy": 0.977110157367668,
+      "precision": 0.989247311827957,
+      "recall": 0.5380116959064327,
+      "f1_score": 0.696969696969697,
+      "roc_auc": 0.985569243003216,
+      "fpr": 0.00030084235860409147,
+      "fnr": 0.4619883040935672,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            3323,
+            1
+          ],
+          [
+            79,
+            92
+          ]
+        ],
+        "tn": 3323,
+        "fp": 1,
+        "fn": 79,
+        "tp": 92
+      },
+      "train_time_seconds": 6.1921,
+      "predict_time_seconds": 0.363
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "accuracy": 0.9836909871244636,
+      "precision": 0.8433734939759037,
+      "recall": 0.8187134502923976,
+      "f1_score": 0.8308605341246291,
+      "roc_auc": 0.9871323917495302,
+      "fpr": 0.007821901323706379,
+      "fnr": 0.18128654970760233,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            3298,
+            26
+          ],
+          [
+            31,
+            140
+          ]
+        ],
+        "tn": 3298,
+        "fp": 26,
+        "fn": 31,
+        "tp": 140
+      },
+      "train_time_seconds": 363.6984,
+      "predict_time_seconds": 0.1256
+    }
+  },
+  "artifacts": {
+    "model_file": "lightgbm_model.pkl",
+    "vectorizer_file": "tfidf_vectorizer.pkl",
+    "metrics_file": "model_metrics.json"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Unmasking Fake Careers AI",
+  "version": "1.0.0",
+  "description": "Real-time scam and fake job posting detector powered by Unmasking Fake Careers AI.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.glassdoor.com/*",
+    "https://*.naukri.com/*",
+    "https://*.internshala.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Unmasking Fake Careers AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/jobs/*",
+        "https://*.indeed.com/*",
+        "https://*.glassdoor.com/job-listing/*",
+        "https://*.glassdoor.com/Job/*",
+        "https://*.naukri.com/job-listings-*",
+        "https://*.internshala.com/internship/detail/*",
+        "https://*.internshala.com/job/detail/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*",
+        "file:///*"
+      ],
+      "js": [
+        "site_adapters/demo_site.js",
+        "site_adapters/generic_adapter.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
