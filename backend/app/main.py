@@ -49,14 +49,16 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
                 )
             )
             db.commit()
+            print(f"ADMIN CREATED: {admin_email}", flush=True)
         else:
             existing_admin.role = "admin"
             existing_admin.password_hash = hash_password(admin_password)
             existing_admin.is_active = True
             db.commit()
+            print(f"ADMIN UPDATED: {admin_email}", flush=True)
     except Exception as exc:
         db.rollback()
-        print(f"Admin seed warning: {exc}")
+        print(f"ADMIN SEED ERROR: {exc}", flush=True)
     finally:
         db.close()
 
