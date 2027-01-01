@@ -1,5 +1,6 @@
 """FastAPI application entry point for Unmasking Fake Careers AI."""
 
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -15,13 +16,48 @@ from app.api.community import router as community_router
 from app.api.verification import router as verification_router
 from app.config import settings
 from app.database import get_db, init_db
+from app.models.entities import User
 from app.schemas.schemas import HealthResponse
+from app.security.hashing import hash_contact, hash_password, normalize_contact
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Initialize database tables on application startup."""
+    """Initialize database tables and ensure default admin account exists."""
     init_db()
+
+    admin_email = normalize_contact(os.getenv("ADMIN_EMAIL", "admin@fakecareers.com"))
+    admin_password = os.getenv("ADMIN_PASSWORD", "Admin@12345")
+    admin_email_hash = hash_contact(admin_email)
+
+    db = next(get_db())
+    try:
+        existing_admin = (
+            db.query(User)
+            .filter((User.email == admin_email) | (User.email_hash == admin_email_hash))
+            .first()
+        )
+        if existing_admin is None:
+            db.add(
+                User(
+                    email=admin_email,
+                    email_hash=admin_email_hash,
+                    full_name="System Admin",
+                    password_hash=hash_password(admin_password),
+                    role="admin",
+                    is_active=True,
+                )
+            )
+            db.commit()
+        elif existing_admin.role != "admin":
+            existing_admin.role = "admin"
+            db.commit()
+    except Exception as exc:
+        db.rollback()
+        print(f"Admin seed warning: {exc}")
+    finally:
+        db.close()
+
     yield
 
 
