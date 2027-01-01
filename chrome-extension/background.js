@@ -6,7 +6,7 @@
  */
 
 const API_BASE = "https://unmasking-fake-careers-ai.onrender.com";
-const DEFAULT_DASHBOARD_URL = "https://unmasking-fake-careers-ai.vercel.app"; // <-- Verify your exact Vercel URL
+const DEFAULT_DASHBOARD_URL = "https://unmasking-fake-careers-ai.vercel.app/dashboard"; // <-- Verify your exact Vercel URL
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 const MAX_CACHE_ENTRIES = 50;
 const MAX_HISTORY_ENTRIES = 30;
@@ -270,10 +270,8 @@ async function handleCheckHealth() {
 }
 
 async function handleOpenDashboard(message) {
-  const baseUrl = await getStorageValue(STORAGE_KEYS.dashboardUrl, DEFAULT_DASHBOARD_URL);
-  const urlObj = new URL(baseUrl);
+  const urlObj = new URL(DEFAULT_DASHBOARD_URL);
 
-  // Pass current tab's job analysis to the Dashboard via query params
   if (message?.job && message?.analysis) {
     urlObj.searchParams.set("source", "extension");
     if (message.job.jobTitle) urlObj.searchParams.set("title", message.job.jobTitle);
@@ -286,6 +284,7 @@ async function handleOpenDashboard(message) {
   }
 
   const finalUrl = urlObj.toString();
+  console.log("[UFC] Opening Dashboard URL:", finalUrl);
   await chrome.tabs.create({ url: finalUrl });
   return { ok: true, url: finalUrl };
 }
