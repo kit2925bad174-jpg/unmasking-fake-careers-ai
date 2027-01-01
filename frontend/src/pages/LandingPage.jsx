@@ -45,7 +45,9 @@ const FEATURES = [
 ];
 
 export default function LandingPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const isAdmin = user?.role === "admin";
+  const dashboardPath = isAdmin ? "/admin" : "/dashboard";
 
   return (
     <div>
@@ -58,11 +60,14 @@ export default function LandingPage() {
         </div>
         <div className="row-inline">
           {isAuthenticated ? (
-            <Link to="/dashboard" className="btn btn-primary btn-sm">
-              Open Dashboard
+            <Link to={dashboardPath} className="btn btn-primary btn-sm">
+              {isAdmin ? "Open Admin Portal" : "Open Dashboard"}
             </Link>
           ) : (
             <>
+              <Link to="/login?portal=admin" className="btn btn-outline btn-sm">
+                Admin Portal
+              </Link>
               <Link to="/login" className="btn btn-outline btn-sm">
                 Log in
               </Link>
@@ -85,11 +90,25 @@ export default function LandingPage() {
             with explainable risk scores, recruiter checks, and verified community scam alerts.
           </p>
           <div className="hero-actions">
-            <Link to={isAuthenticated ? "/dashboard" : "/register"} className="btn btn-primary">
-              {isAuthenticated ? "Go to My Dashboard" : "Get Started Free"}
+            <Link to={isAuthenticated ? dashboardPath : "/register"} className="btn btn-primary">
+              {isAuthenticated
+                ? isAdmin
+                  ? "Go to Admin Portal"
+                  : "Go to My Dashboard"
+                : "Get Started Free"}
             </Link>
             <Link to="/login" className="btn btn-outline">
               Student Sign In
+            </Link>
+            <Link
+              to="/login?portal=admin"
+              className="btn btn-outline"
+              style={{
+                borderColor: "#5eead4",
+                color: "#5eead4",
+              }}
+            >
+              Admin Sign In
             </Link>
           </div>
         </div>
