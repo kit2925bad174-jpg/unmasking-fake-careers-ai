@@ -49,8 +49,10 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
                 )
             )
             db.commit()
-        elif existing_admin.role != "admin":
+        else:
             existing_admin.role = "admin"
+            existing_admin.password_hash = hash_password(admin_password)
+            existing_admin.is_active = True
             db.commit()
     except Exception as exc:
         db.rollback()
