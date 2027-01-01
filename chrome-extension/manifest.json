@@ -42,11 +42,9 @@
       "matches": [
         "https://*.linkedin.com/jobs/*",
         "https://*.indeed.com/*",
-        "https://*.glassdoor.com/job-listing/*",
-        "https://*.glassdoor.com/Job/*",
-        "https://*.naukri.com/job-listings-*",
-        "https://*.internshala.com/internship/detail/*",
-        "https://*.internshala.com/job/detail/*",
+        "https://*.glassdoor.com/*",
+        "https://*.naukri.com/*",
+        "https://*.internshala.com/*",
         "http://127.0.0.1/*",
         "http://localhost/*",
         "file:///*"

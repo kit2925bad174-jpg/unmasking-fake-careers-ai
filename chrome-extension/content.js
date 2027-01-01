@@ -13,6 +13,7 @@
   let debounceTimer = null;
   let lastAnalyzedKey = null;
   let dismissedKey = null;
+  let lastUrl = window.location.href;
 
   function buildCacheKey(job) {
     const raw = [
@@ -258,7 +259,17 @@
   // Initial debounced extraction
   scheduleAnalysis();
 
-  // Re-check on SPA route / active card switches with debouncing
+  // 1. Track SPA URL changes (Internshala, LinkedIn, Naukri, Indeed)
+  setInterval(() => {
+    if (window.location.href !== lastUrl) {
+      lastUrl = window.location.href;
+      lastAnalyzedKey = null;
+      dismissedKey = null;
+      scheduleAnalysis();
+    }
+  }, 800);
+
+  // 2. Re-check on SPA route / active card switches with debouncing
   const observer = new MutationObserver(() => scheduleAnalysis());
   if (document.body) {
     observer.observe(document.body, {
@@ -269,8 +280,14 @@
     });
   }
 
+  // 3. Broad click trigger for job cards / internship links
   document.addEventListener("click", (evt) => {
-    if (evt.target.closest && evt.target.closest("[data-ufc-tab], [data-job-id], .job-card-container")) {
+    if (
+      evt.target.closest &&
+      evt.target.closest(
+        "[data-ufc-tab], [data-job-id], .job-card-container, .individual_internship, a[href*='job'], a[href*='internship']"
+      )
+    ) {
       scheduleAnalysis();
     }
   });

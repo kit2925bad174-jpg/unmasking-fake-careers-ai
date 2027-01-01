@@ -70,10 +70,10 @@ function renderResult(job, analysis, fromCache = false) {
     score >= 80
       ? "Strong scam indicators detected. Avoid sharing money or personal info."
       : score >= 60
-      ? "Multiple risk signals found. Verify independently before applying."
-      : score >= 30
-      ? "Some caution signals found. Double-check company and recruiter details."
-      : "Few or no scam indicators found in visible posting content.";
+        ? "Multiple risk signals found. Verify independently before applying."
+        : score >= 30
+          ? "Some caution signals found. Double-check company and recruiter details."
+          : "Few or no scam indicators found in visible posting content.";
 
   els.scoreSection.classList.remove("hidden");
 
@@ -106,7 +106,7 @@ function renderUnsupported(job) {
   els.reportBtn.disabled = true;
   showNotice(
     job?.reason ||
-      "This page is not a supported job portal. Open LinkedIn Jobs, Indeed, Glassdoor, Naukri, Internshala, or the local demo job site.",
+    "This page is not a supported job portal. Open LinkedIn Jobs, Indeed, Glassdoor, Naukri, Internshala, or the local demo job site.",
     "warning"
   );
 }
@@ -280,7 +280,11 @@ els.confirmReportBtn.addEventListener("click", async () => {
 });
 
 els.dashboardBtn.addEventListener("click", async () => {
-  await sendRuntimeMessage({ type: "OPEN_DASHBOARD" });
+  await sendRuntimeMessage({
+    type: "OPEN_DASHBOARD",
+    job: currentJob,
+    analysis: currentAnalysis,
+  });
 });
 
 initPopup();
